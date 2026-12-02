@@ -1,0 +1,24 @@
+name: add-images
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch images from the live demo
+        run: |
+          mkdir -p img
+          for f in hero-bg p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12; do
+            curl -fsSL -o img/$f.jpg https://spiderman-universe-demo.netlify.app/img/$f.jpg
+          done
+          git rm -q --cached .github/workflows/add-images.yml
+          ls -la img
+      - name: Commit images
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add img
+          git commit -m "Add product images and hero background"
+          git push
