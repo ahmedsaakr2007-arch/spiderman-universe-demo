@@ -106,3 +106,13 @@ footer{border-top-color:#dbe2f1;color:#5b6478}
 header :focus-visible,nav a:focus-visible{outline-color:#ffd400}
 .dhead button{min-width:38px;min-height:38px;border-radius:8px;line-height:1}
 .dhead button:hover,.dhead button:focus-visible{background:rgba(0,0,0,.08)}
+.feature{max-width:1200px;margin:18px auto 0;padding:0 16px}
+.feature .fwrap{background:linear-gradient(120deg,#1b1030,#2a1140 45%,#101a3e);border:1px solid var(--line);border-radius:18px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+.feature .fyear{color:var(--mut);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.feature .ftitle{margin:2px 0 0;font-size:clamp(20px,3vw,30px);border:0;padding:0;color:#fff}
+.shopnote{color:var(--mut);font-size:13px;margin:-6px 0 16px}
+.casth{font-size:18px;margin:6px 0 12px}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:10px}
+.cst{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
+.cst b{font-size:15px}.cst span{color:var(--mut);font-size:13px}
+.note a{color:#9fb4ff}

@@ -1,6 +1,7 @@
 (function(){
 const $=s=>document.querySelector(s);
 const flag=cc=>String.fromCodePoint(...[...cc].map(c=>127397+c.charCodeAt(0)));
+const CAST=[["Shameik Moore","Miles Morales"],["Hailee Steinfeld","Gwen Stacy"],["Oscar Isaac","Miguel O'Hara"],["Brian Tyree Henry","Jeff Morales"],["Luna Lauren Velez","Rio Morales"],["Jake Johnson","Peter B. Parker"]];
 let st={cc:"EG",lang:"ar",cat:"all",page:"shop",cart:{}};
 try{const s=JSON.parse(localStorage.getItem("sm_state")||"{}");if(s.cc&&C[s.cc])st.cc=s.cc;if(s.lang)st.lang=s.lang;if(s.cart)st.cart=s.cart}catch(e){}
 {const q=new URLSearchParams(location.search);const k=(q.get("cc")||"").toUpperCase();if(C[k]){st.cc=k;st.lang=C[k].langs[0]}if(q.get("lang")&&LANGS[q.get("lang")]&&C[st.cc].langs.includes(q.get("lang")))st.lang=q.get("lang")}
@@ -30,6 +31,8 @@ $("#brand").textContent=t("brand");
 $("#nShop").textContent=t("shop");$("#nCin").textContent=t("cinemas");$("#nFilms").textContent=t("films");
 $("#lblCountry").textContent=t("country");$("#lblLang").textContent=t("language");$("#cartLbl").textContent=t("cart");
 $("#heroT").textContent=t("heroT");$("#heroS").textContent=t("heroS");$("#footer").textContent=t("footer");
+{const f=F.find(x=>x.id===569094);const ft=$("#feature");
+if(ft){ft.innerHTML=`<div class="fwrap"><span class="fyear">${t("films")} · ${f.y}</span><h2 class="ftitle">${f.t[st.lang]||f.t.en}</h2><a class="btn" href="https://www.themoviedb.org/movie/${f.slug}" target="_blank" rel="noopener">${t("details")}</a></div>`}}
 $("#dTitle").textContent=t("cart");$("#dTot").textContent=t("total");$("#checkout").textContent=t("checkout");
 document.title=t("brand")+" | "+t(st.page==="shop"?"shop":st.page);
 document.querySelectorAll("nav a").forEach(a=>{const on=a.dataset.p===st.page;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -45,7 +48,7 @@ ids.forEach(id=>{const p=P.find(x=>x.id==id);if(!p)return;const q=st.cart[id];co
 b.querySelectorAll("[data-r]").forEach(x=>x.onclick=()=>{delete st.cart[x.dataset.r];save();renderCart();renderChrome()});
 $("#dSum").textContent=fmt(cartTotal())}
 function viewShop(){const cats=["all","books","figures","masks","clothing"];
-let h=`<h2>${t("storeT")} · ${regionName(st.cc,st.lang)}</h2><div class="chips">`+cats.map(c=>`<button class="chip ${st.cat===c?"on":""}" data-c="${c}">${t(c)}</button>`).join("")+`</div><div class="grid">`;
+let h=`<h2>${t("storeT")} · ${regionName(st.cc,st.lang)}</h2><p class="shopnote">${t("shopNote")}</p><div class="chips">`+cats.map(c=>`<button class="chip ${st.cat===c?"on":""}" data-c="${c}">${t(c)}</button>`).join("")+`</div><div class="grid">`;
 P.filter(p=>st.cat==="all"||p.cat===st.cat).forEach(p=>{const im=IMG[p.id];
 h+=`<div class="card"><div class="img photo">${im?`<img src="${im.f}" alt="${productName(p)}" loading="lazy">`:art(p)}</div><div class="body"><h3>${productName(p)}</h3><div class="price">${fmt(price(p.usd))}</div><button class="btn push" data-a="${p.id}">${t("add")}</button>${im?`<div class="src">${t("photo")}: <a href="${im.u}" target="_blank" rel="noopener">${im.s}</a></div>`:""}</div></div>`});
 $("#view").innerHTML=h+"</div>";
@@ -58,13 +61,15 @@ c.cc.forEach((x,i)=>{h+=`<div class="cin"><h3>${loc?x[1]:x[0]}</h3><div class="s
 shows.forEach((f,j)=>{const tm=times[(i+j)%3];const fn=f.t[st.lang]||f.t.en;const cnm=loc?x[1]:x[0];h+=`<div class="show"><b>${fn}</b><span>${t("showtimes")}:</span>`+tm.map(z=>`<button class="time" data-t="1" aria-label="${fn} · ${cnm} · ${z}">${z}</button>`).join("")+`</div>`});h+="</div>"});
 $("#view").innerHTML=h;document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>toast(t("demoBook")))}
 function viewFilms(){const cc=st.cc;
-let h=`<h2>${t("filmsT")}</h2><p class="note">${t("filmsS")}</p><div class="grid">`;
+let h=`<h2>${t("filmsT")}</h2><p class="note">${t("filmsS")}</p>`;
+h+=`<h3 class="casth">${t("castT")} · ${(F.find(x=>x.id===569094).t[st.lang])||"Spider-Man: Across the Spider-Verse"}</h3><div class="cast">`+CAST.map(x=>`<div class="cst"><b>${x[0]}</b><span>${x[1]} (voice)</span></div>`).join("")+`</div><p class="note">Cast: <a href="https://www.themoviedb.org/movie/569094-spider-man-across-the-spider-verse/cast" target="_blank" rel="noopener">TMDB</a></p><div class="grid">`;
 [...F].sort((a,b)=>a.y-b.y).forEach(f=>{const n=f.t[st.lang]||f.t.en;const prov=(W[cc]&&W[cc][f.id])||[];
 h+=`<div class="card"><div class="poster" style="background:linear-gradient(160deg,${f.c},#0b0b14)"><span class="yr">${f.y}</span><h3>${n}</h3></div><div class="body"><a class="btn" target="_blank" rel="noopener" href="https://www.themoviedb.org/movie/${f.slug}">${t("details")}</a><div class="provs">${prov.length?prov.map(p=>`<a class="prov" target="_blank" rel="noopener" href="${p[1]}">${p[0]}</a>`).join(""):`<span class="noprov">${t("noProv")}</span>`}</div></div></div>`});
 $("#view").innerHTML=h+"</div>"}
 function render(){const p=(location.hash||"#shop").slice(1);st.page=["shop","cinemas","films"].includes(p)?p:"shop";renderChrome();({shop:viewShop,cinemas:viewCinemas,films:viewFilms})[st.page]();renderCart()}
-$("#country").onchange=e=>{st.cc=e.target.value;if(!cn().langs.includes(st.lang))st.lang=localLang();else st.lang=localLang();save();render()};
-$("#lang").onchange=e=>{st.lang=e.target.value;save();render()};
+function syncUrl(){try{const q=new URLSearchParams(location.search);q.set("cc",st.cc);q.set("lang",st.lang);history.replaceState(null,"","?"+q.toString()+location.hash)}catch(e){}}
+$("#country").onchange=e=>{st.cc=e.target.value;if(!cn().langs.includes(st.lang))st.lang=localLang();else st.lang=localLang();save();syncUrl();render()};
+$("#lang").onchange=e=>{st.lang=e.target.value;save();syncUrl();render()};
 let lastFocus=null;
 const drawerEl=$("#drawer");
 function drawerFocusables(){return [...drawerEl.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')]}
@@ -76,5 +81,6 @@ drawerEl.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();
 $("#checkout").onclick=()=>{if(!cartCount())return;st.cart={};save();$("#drawer").hidden=true;render();toast(t("demoOrder"))};
 window.addEventListener("hashchange",render);
 if(!cn().langs.includes(st.lang))st.lang=localLang();
+syncUrl();
 render();
 })();
