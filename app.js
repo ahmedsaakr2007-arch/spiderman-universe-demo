@@ -32,7 +32,7 @@ $("#nShop").textContent=t("shop");$("#nCin").textContent=t("cinemas");$("#nFilms
 $("#lblCountry").textContent=t("country");$("#lblLang").textContent=t("language");$("#cartLbl").textContent=t("cart");
 $("#heroT").textContent=t("heroT");$("#heroS").textContent=t("heroS");$("#footer").textContent=t("footer");
 {const f=F.find(x=>x.id===569094);const ft=$("#feature");
-if(ft){ft.innerHTML=`<div class="fwrap"><span class="fyear">${t("films")} · ${f.y}</span><h2 class="ftitle">${f.t[st.lang]||f.t.en}</h2><a class="btn" href="https://www.themoviedb.org/movie/${f.slug}" target="_blank" rel="noopener">${t("details")}</a></div>`}}
+if(ft){ft.innerHTML=`<div class="fwrap"><span class="fyear">${t("films")} · ${f.y}${f.up?" · "+t("upcoming"):""}</span><h2 class="ftitle">${f.t[st.lang]||f.t.en}</h2><a class="btn" href="https://www.themoviedb.org/movie/${f.slug}" target="_blank" rel="noopener">${t("details")}</a></div>`}}
 $("#dTitle").textContent=t("cart");$("#dTot").textContent=t("total");$("#checkout").textContent=t("checkout");
 document.title=t("brand")+" | "+t(st.page==="shop"?"shop":st.page);
 document.querySelectorAll("nav a").forEach(a=>{const on=a.dataset.p===st.page;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -64,7 +64,7 @@ function viewFilms(){const cc=st.cc;
 let h=`<h2>${t("filmsT")}</h2><p class="note">${t("filmsS")}</p>`;
 h+=`<h3 class="casth">${t("castT")} · ${(F.find(x=>x.id===569094).t[st.lang])||"Spider-Man: Across the Spider-Verse"}</h3><div class="cast">`+CAST.map(x=>`<div class="cst"><b>${x[0]}</b><span>${x[1]} (voice)</span></div>`).join("")+`</div><p class="note">Cast: <a href="https://www.themoviedb.org/movie/569094-spider-man-across-the-spider-verse/cast" target="_blank" rel="noopener">TMDB</a></p><div class="grid">`;
 [...F].sort((a,b)=>a.y-b.y).forEach(f=>{const n=f.t[st.lang]||f.t.en;const prov=(W[cc]&&W[cc][f.id])||[];
-h+=`<div class="card"><div class="poster" style="background:linear-gradient(160deg,${f.c},#0b0b14)"><span class="yr">${f.y}</span><h3>${n}</h3></div><div class="body"><a class="btn" target="_blank" rel="noopener" href="https://www.themoviedb.org/movie/${f.slug}">${t("details")}</a><div class="provs">${prov.length?prov.map(p=>`<a class="prov" target="_blank" rel="noopener" href="${p[1]}">${p[0]}</a>`).join(""):`<span class="noprov">${t("noProv")}</span>`}</div></div></div>`});
+h+=`<div class="card"><div class="poster" style="background:linear-gradient(160deg,${f.c},#0b0b14)"><span class="yr">${f.y}${f.up?" · "+t("upcoming"):""}</span><h3>${n}</h3></div><div class="body"><a class="btn" target="_blank" rel="noopener" href="https://www.themoviedb.org/movie/${f.slug}">${t("details")}</a><div class="provs">${prov.length?prov.map(p=>`<a class="prov" target="_blank" rel="noopener" href="${p[1]}">${p[0]}</a>`).join(""):`<span class="noprov">${t("noProv")}</span>`}</div></div></div>`});
 $("#view").innerHTML=h+"</div>"}
 function render(){const p=(location.hash||"#shop").slice(1);st.page=["shop","cinemas","films"].includes(p)?p:"shop";renderChrome();({shop:viewShop,cinemas:viewCinemas,films:viewFilms})[st.page]();renderCart()}
 function syncUrl(){try{const q=new URLSearchParams(location.search);q.set("cc",st.cc);q.set("lang",st.lang);history.replaceState(null,"","?"+q.toString()+location.hash)}catch(e){}}
