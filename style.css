@@ -116,3 +116,7 @@ header :focus-visible,nav a:focus-visible{outline-color:#ffd400}
 .cst{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
 .cst b{font-size:15px}.cst span{color:var(--mut);font-size:13px}
 .note a{color:#9fb4ff}
+
+.trailer{max-width:1200px;margin:18px auto 0;padding:0 16px}
+.trailer .tframe{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.trailer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
