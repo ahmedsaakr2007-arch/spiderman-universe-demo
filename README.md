@@ -2,7 +2,7 @@
 
 A static demo site with a multi-country Spider-Man store, cinema listings and a movie guide.
 
-Live demo: https://spiderman-universe-demo.netlify.app (mirror: https://spiderman-universe-demo.surge.sh)
+Live demo: https://ahmedsaakr2007-arch.github.io/spiderman-universe-demo/
 
 ## Features
 - Store with 12 products, category filter and a cart drawer (cart saved in localStorage)
