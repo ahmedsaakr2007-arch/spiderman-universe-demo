@@ -48,7 +48,7 @@ ids.forEach(id=>{const p=P.find(x=>x.id==id);if(!p)return;const q=st.cart[id];co
 b.querySelectorAll("[data-r]").forEach(x=>x.onclick=()=>{delete st.cart[x.dataset.r];save();renderCart();renderChrome()});
 $("#dSum").textContent=fmt(cartTotal())}
 function viewShop(){const cats=["all","books","figures","masks","clothing"];
-let h=`<h2>${t("storeT")} · ${regionName(st.cc,st.lang)}</h2><p class="shopnote">${t("shopNote")}</p><div class="chips">`+cats.map(c=>`<button class="chip ${st.cat===c?"on":""}" data-c="${c}">${t(c)}</button>`).join("")+`</div><div class="grid">`;
+let h=`<h2>${t("storeT")} · ${regionName(st.cc,st.lang)}</h2><p class="shopnote">${t("shopNote")}</p><p class="shopnote">Store links go to retailers that do not follow the country selector.</p><div class="chips">`+cats.map(c=>`<button class="chip ${st.cat===c?"on":""}" data-c="${c}">${t(c)}</button>`).join("")+`</div><div class="grid">`;
 P.filter(p=>st.cat==="all"||p.cat===st.cat).forEach(p=>{const im=IMG[p.id];
 h+=`<div class="card"><div class="img photo">${im?`<img src="${im.f}" alt="${productName(p)}" loading="lazy">`:art(p)}</div><div class="body"><h3>${productName(p)}</h3><div class="price">${fmt(price(p.usd))}</div><button class="btn push" data-a="${p.id}">${t("add")}</button>${im?`<div class="src">${t("photo")}: <a href="${im.u}" target="_blank" rel="noopener">${im.s}</a></div>`:""}</div></div>`});
 $("#view").innerHTML=h+"</div>";
