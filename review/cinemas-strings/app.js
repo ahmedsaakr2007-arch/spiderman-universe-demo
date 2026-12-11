@@ -57,7 +57,7 @@ document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{st.cart[b.datase
 function viewCinemas(){const c=cn(),loc=localLang()===st.lang;const shows=[F.find(f=>f.id===969681),F.find(f=>f.id===569094),F.find(f=>f.id===634649)];
 const times=[["13:15","16:00","19:30","22:15"],["12:00","15:10","18:20","21:30"],["14:30","17:45","20:50","23:30"]];
 const xNote=st.lang==="en"||st.lang==="ar"?"":`<p class="note" lang="en">${T.en.cinemaNote}</p>`;
-let h=`<h2>${t("cinemaT")} ${regionName(st.cc,st.lang)}</h2><p class="cinemasub">${t("cinemaSub")}</p><p class="note">${t("nowShowing")}</p><p class="note">${t("cinemaNote")}</p>`+xNote;
+let h=`<h2>${t("cinemaT")} ${regionName(st.cc,st.lang)}</h2><p class="note">${t("cinemaNote")}</p>`+xNote+`<p class="cinemasub">${t("cinemaSub")}</p>`;
 c.cc.forEach((x,i)=>{h+=`<div class="cin"><h3>${loc?x[1]:x[0]}</h3><div class="sub">${loc?x[3]:x[2]} · ${t("ticket")}: <b>${fmt(x[4])}</b></div>`;
 shows.forEach((f,j)=>{const tm=times[(i+j)%3];const fn=f.t[st.lang]||f.t.en;const cnm=loc?x[1]:x[0];h+=`<div class="show"><b>${fn}</b><span>${t("showtimes")}:</span>`+tm.map(z=>`<button class="time" data-t="1" aria-label="${fn} · ${cnm} · ${z}">${z}</button>`).join("")+`</div>`});h+="</div>"});
 $("#view").innerHTML=h;document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>toast(t("demoBook")))}
