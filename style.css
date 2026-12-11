@@ -58,6 +58,7 @@ h2{margin:0 0 14px;font-size:26px;border-inline-start:6px solid var(--red);paddi
 .toast[hidden]{display:none}
 footer{text-align:center;color:var(--mut);padding:24px 16px;border-top:1px solid var(--line);font-size:13px}
 .note{color:var(--mut);margin:-6px 0 16px}
+.cinemasub{font-size:16px;font-weight:700;margin:20px 0 10px}
 
 .provs{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .prov{display:inline-block;padding:6px 10px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.18)}
