@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spider-Man | Store, cinemas and movies</title>
+<meta name="description" content="Spider-Man: store, cinemas by country and every Spider-Man movie.">
+<link rel="canonical" href="https://ahmedsaakr2007-arch.github.io/spiderman-universe-demo/">
+<meta property="og:title" content="Spider-Man">
+<meta property="og:image" content="https://ahmedsaakr2007-arch.github.io/spiderman-universe-demo/img/p4.jpg">
+<meta property="og:description" content="Store, cinemas and films for 16 countries in 9 languages.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23d6141e'/%3E%3Cpath d='M50 2v96M2 50h96M16 16l68 68M84 16L16 84' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#shop"><svg viewBox="0 0 100 100" width="34" height="34"><circle cx="50" cy="50" r="48" fill="#d6141e"/><g stroke="#111" stroke-width="3" fill="none"><path d="M50 2v96M2 50h96M16 16l68 68M84 16L16 84"/><circle cx="50" cy="50" r="14"/><circle cx="50" cy="50" r="30"/></g></svg><span id="brand"></span></a>
+  <nav><a href="#shop" data-p="shop" id="nShop"></a><a href="#cinemas" data-p="cinemas" id="nCin"></a><a href="#films" data-p="films" id="nFilms"></a></nav>
+  <div class="tools">
+    <label class="sel"><span id="lblCountry"></span><select id="country"></select></label>
+    <label class="sel" id="langWrap"><span id="lblLang"></span><select id="lang"></select></label>
+    <button id="cartBtn" class="cartbtn"><span id="cartLbl"></span> <b id="cartCount">0</b></button>
+  </div>
+</header>
+<section class="hero"><h1 id="heroT"></h1><p id="heroS"></p><a class="bgc" target="_blank" rel="noopener" href="https://www.themoviedb.org/movie/569094-spider-man-across-the-spider-verse">Background art: Spider-Man: Across the Spider-Verse (TMDB)</a></section>
+<section class="trailer" id="trailer" aria-label="Official trailer"><div class="tframe"><iframe src="https://www.youtube-nocookie.com/embed/cqGjhVJWtEg" title="SPIDER-MAN: ACROSS THE SPIDER-VERSE - Official Trailer (HD)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></section>
+<section class="feature" id="feature"></section>
+<main id="view"></main>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden><div class="dhead"><h3 id="dTitle"></h3><button id="dClose" type="button" aria-label="Close">✕</button></div><div id="dBody"></div><div class="dfoot"><div class="tot"><span id="dTot"></span><b id="dSum"></b></div><button id="checkout" class="btn"></button></div></aside>
+<div id="toast" class="toast" hidden></div>
+<footer id="footer"></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
