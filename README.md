@@ -36,7 +36,3 @@ Spider-Man is a trademark of Marvel / Sony. This project is not affiliated with 
 ![At 390 wide](screenshots/spider-390.png)
 
 The store page at 1280 wide, and the same page at 390 wide.
-
-## Licence
-
-MIT, in [LICENSE](LICENSE). Spider-Man is a trademark of Marvel / Sony and this project is not affiliated with them. The product photos and the background art belong to their owners, as the README says; MIT covers the code, the layout and the copy, not those images.
