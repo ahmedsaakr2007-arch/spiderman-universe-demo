@@ -122,3 +122,19 @@ header :focus-visible,nav a:focus-visible{outline-color:#ffd400}
 .trailer{max-width:1200px;margin:18px auto 0;padding:0 16px}
 .trailer .tframe{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .trailer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.logo,nav a,.bgc,.chip,.btn,.time,.prov,select,.cartbtn,.dhead button,.item button,footer a{min-width:44px;min-height:44px}
+nav a,.bgc,.btn,.prov,footer a{display:inline-flex;align-items:center;justify-content:center}
+nav{flex-wrap:wrap;max-width:100%}
+.tools,.show{min-width:0;max-width:100%}
+.tools select{font-size:16px}
+.sel,.cartbtn,.bgc,.feature .fyear,.shopnote,.src,.cst span,.poster .yr .up,.prov,.noprov,footer,.btn,.time{font-size:14px}
+.card h3,.cst,.item,.toast{overflow-wrap:anywhere}
+.show b{min-width:min(200px,100%)}
+.drawer{height:100dvh;overscroll-behavior:contain}
+@media(max-width:450px){
+  header{padding-inline:12px}
+  header .tools{column-gap:12px}
+  .hero{padding-bottom:80px}
+}
+@media(max-height:520px){header{position:relative}}
+.src a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
